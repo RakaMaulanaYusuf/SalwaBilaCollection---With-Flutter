@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'admin_dashboard_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -16,7 +17,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final Color _textDark = const Color(0xFF0F172A); // slate-900
   final Color _textLabel = const Color(0xFF1E293B); // slate-800
   final Color _textMuted = const Color(0xFF475569); // slate-600
-  final Color _borderColor = const Color(0xFFEEBD2B).withOpacity(0.2); // primary/20
+  final Color _borderColor = const Color(
+    0xFFEEBD2B,
+  ).withOpacity(0.2); // primary/20
 
   // State untuk checkbox Terms & Conditions
   bool _agreedToTerms = false;
@@ -47,7 +50,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
               children: [
                 // Header
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 8.0,
+                  ),
                   child: Row(
                     children: [
                       GestureDetector(
@@ -76,7 +82,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 48), // Penyeimbang agar title di tengah
+                      const SizedBox(
+                        width: 48,
+                      ), // Penyeimbang agar title di tengah
                     ],
                   ),
                 ),
@@ -98,22 +106,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(12.0),
                                   color: Colors.grey.shade300,
-                                  // TODO: Ganti ini dengan gambar butik Anda
-                                  // image: DecorationImage(
-                                  //   image: AssetImage('assets/boutique_image.jpg'),
-                                  //   fit: BoxFit.cover,
-                                  // ),
+                                  image: DecorationImage(
+                                    image: AssetImage('assets/banner3.jpg'),
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                                 child: const Center(
                                   // Placeholder icon jika gambar belum ada
-                                  child: Icon(Icons.image_outlined, color: Colors.grey, size: 40),
+                                  child: Icon(
+                                    Icons.image_outlined,
+                                    color: Colors.grey,
+                                    size: 40,
+                                  ),
                                 ),
                               ),
                             ),
 
                             // Branding / Welcome
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24.0,
+                                vertical: 8.0,
+                              ),
                               child: Column(
                                 children: [
                                   Text(
@@ -158,7 +172,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   const SizedBox(height: 16),
                                   _buildTextField(
                                     label: 'Phone Number',
-                                    hintText: '+62 (8xx) xxxx-xxxx', // Disesuaikan dengan format lokal
+                                    hintText:
+                                        '+62 (8xx) xxxx-xxxx', // Disesuaikan dengan format lokal
                                     keyboardType: TextInputType.phone,
                                   ),
                                   const SizedBox(height: 16),
@@ -171,7 +186,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                                   // Terms and Conditions
                                   Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       SizedBox(
                                         height: 24,
@@ -180,9 +196,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                           value: _agreedToTerms,
                                           activeColor: _primary,
                                           shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(4.0),
+                                            borderRadius: BorderRadius.circular(
+                                              4.0,
+                                            ),
                                           ),
-                                          side: BorderSide(color: _primary.withOpacity(0.5)),
+                                          side: BorderSide(
+                                            color: _primary.withOpacity(0.5),
+                                          ),
                                           onChanged: (value) {
                                             setState(() {
                                               _agreedToTerms = value ?? false;
@@ -200,17 +220,33 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                               height: 1.4,
                                             ),
                                             children: [
-                                              const TextSpan(text: 'I agree to the '),
+                                              const TextSpan(
+                                                text: 'I agree to the ',
+                                              ),
                                               TextSpan(
                                                 text: 'Terms and Conditions',
-                                                style: TextStyle(color: _primary, fontWeight: FontWeight.bold, decoration: TextDecoration.underline),
-                                                recognizer: TapGestureRecognizer()..onTap = () {},
+                                                style: TextStyle(
+                                                  color: _primary,
+                                                  fontWeight: FontWeight.bold,
+                                                  decoration:
+                                                      TextDecoration.underline,
+                                                ),
+                                                recognizer:
+                                                    TapGestureRecognizer()
+                                                      ..onTap = () {},
                                               ),
                                               const TextSpan(text: ' and the '),
                                               TextSpan(
                                                 text: 'Privacy Policy',
-                                                style: TextStyle(color: _primary, fontWeight: FontWeight.bold, decoration: TextDecoration.underline),
-                                                recognizer: TapGestureRecognizer()..onTap = () {},
+                                                style: TextStyle(
+                                                  color: _primary,
+                                                  fontWeight: FontWeight.bold,
+                                                  decoration:
+                                                      TextDecoration.underline,
+                                                ),
+                                                recognizer:
+                                                    TapGestureRecognizer()
+                                                      ..onTap = () {},
                                               ),
                                               const TextSpan(text: '.'),
                                             ],
@@ -225,7 +261,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                             // Action Button
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24.0,
+                              ),
                               child: SizedBox(
                                 width: double.infinity,
                                 height: 56,
@@ -239,7 +277,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     ),
                                   ),
                                   onPressed: () {
-                                    // Logika Create Account
+                                    Navigator.pushAndRemoveUntil(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const AdminDashboardScreen(), // Pastikan nama class di file login_screen.dart adalah LoginScreen
+                                      ),
+                                      (route) =>
+                                          false, // false berarti hapus semua stack
+                                    );
                                   },
                                   child: Text(
                                     'Create Account',
@@ -254,13 +300,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                             // Back to Login
                             Padding(
-                              padding: const EdgeInsets.only(top: 24.0, bottom: 48.0),
+                              padding: const EdgeInsets.only(
+                                top: 24.0,
+                                bottom: 48.0,
+                              ),
                               child: Center(
                                 child: RichText(
                                   text: TextSpan(
-                                    style: GoogleFonts.newsreader(color: _textMuted, fontSize: 14),
+                                    style: GoogleFonts.newsreader(
+                                      color: _textMuted,
+                                      fontSize: 14,
+                                    ),
                                     children: [
-                                      const TextSpan(text: 'Already have an account? '),
+                                      const TextSpan(
+                                        text: 'Already have an account? ',
+                                      ),
                                       TextSpan(
                                         text: 'Back to Login',
                                         style: GoogleFonts.newsreader(
@@ -269,7 +323,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                         ),
                                         recognizer: TapGestureRecognizer()
                                           ..onTap = () {
-                                            Navigator.pop(context); // Kembali ke halaman login
+                                            Navigator.pop(
+                                              context,
+                                            ); // Kembali ke halaman login
                                           },
                                       ),
                                     ],
@@ -318,10 +374,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
           style: GoogleFonts.newsreader(fontSize: 16),
           decoration: InputDecoration(
             hintText: hintText,
-            hintStyle: GoogleFonts.newsreader(color: const Color(0xFF94A3B8)), // slate-400
+            hintStyle: GoogleFonts.newsreader(
+              color: const Color(0xFF94A3B8),
+            ), // slate-400
             filled: true,
             fillColor: Colors.white,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 16.0,
+            ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide(color: _borderColor),

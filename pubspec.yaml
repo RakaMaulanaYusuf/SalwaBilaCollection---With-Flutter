@@ -40,6 +40,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.14.4
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -52,11 +53,20 @@ dev_dependencies:
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  min_sdk_android: 21
+
+
 flutter:
   assets:
     - assets/diamond-logo.png
     - assets/logo2-modified.png
     - assets/banner1.jpg
+    - assets/banner2.jpg
+    - assets/banner3.jpg
     - assets/foto1.jpg
     - assets/foto2.jpg
     - assets/foto3.jpg
@@ -64,6 +74,7 @@ flutter:
     - assets/foto5.jpg
     - assets/foto6.jpg
     - assets/foto7.jpg
+    - assets/icon/icon.png
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

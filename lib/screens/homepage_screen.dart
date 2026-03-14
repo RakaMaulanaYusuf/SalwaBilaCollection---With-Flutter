@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'shop_screen.dart';
-import 'request_screen.dart';
 import 'cart_screen.dart';
-import 'order_screen.dart';
+import 'notification_screen.dart';
+import 'bottom_nav_bar.dart'; // ← import widget nav bar
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,7 +12,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // Warna sesuai konfigurasi
   final Color _primary = const Color(0xFFEEBD2B);
   final Color _bgLight = const Color(0xFFFDFCF9);
   final Color _bgDark = const Color(0xFF221D10);
@@ -21,14 +19,15 @@ class _HomeScreenState extends State<HomeScreen> {
   final Color _textMuted = const Color(0xFF64748B);
   final Color _softCream = const Color(0xFFF8F4EB);
 
-  // Default Home adalah index 0
-  int _selectedIndex = 0;
+  // ↓ _selectedIndex dan _buildNavItem() DIHAPUS — sudah dihandle BottomNavBar
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _bgLight,
-      // ---- APP BAR ----
+      extendBody: true,
+
+      // ─── APP BAR ─────────────────────────────────────────────────────────────
       appBar: AppBar(
         backgroundColor: _bgLight.withOpacity(0.9),
         elevation: 0,
@@ -40,7 +39,12 @@ class _HomeScreenState extends State<HomeScreen> {
         leading: IconButton(
           icon: Icon(Icons.notifications_none, color: _textDark, size: 28),
           onPressed: () {
-            // Navigasi ke halaman Notifikasi
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const NotificationScreen(),
+              ),
+            );
           },
         ),
         title: RichText(
@@ -76,35 +80,22 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
 
-      // ---- BODY ----
+      // ─── BODY ────────────────────────────────────────────────────────────────
       body: SingleChildScrollView(
         padding: const EdgeInsets.only(bottom: 100),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // 1. Hero Section (Banner Utama)
             _buildHeroSection(),
-
             const SizedBox(height: 32),
-
-            // 2. Kategori Lingkaran
             _buildQuickCategories(),
-
             const SizedBox(height: 48),
-
-            // 3. New Arrivals (Foto 1, 2, 3)
             _buildSectionTitle('New Arrivals', 'Koleksi terbaru minggu ini'),
             const SizedBox(height: 24),
             _buildMinimalProductList(),
-
             const SizedBox(height: 64),
-
-            // 4. Bespoke / Custom Request
             _buildEditorialCustomOrder(),
-
             const SizedBox(height: 64),
-
-            // 5. Signature Collection (Foto 4, 5, 6, 7)
             _buildSectionTitle(
               'Our Signature',
               'Karya terlaris pilihan pelanggan',
@@ -115,73 +106,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
 
-      // ---- BOTTOM NAVIGATION BAR (Disesuaikan dengan Order Screen) ----
-      extendBody: true,
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.95),
-          border: Border(top: BorderSide(color: Colors.grey.withOpacity(0.1))),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 20,
-              offset: const Offset(0, -5),
-            ),
-          ],
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 12.0, bottom: 8.0),
-            child: Row(
-              // Menggunakan Expanded agar membagi layar sama rata dan simetris
-              children: [
-                Expanded(
-                  child: _buildNavItem(
-                    icon: Icons.home_outlined,
-                    label: 'Home',
-                    index: 0,
-                  ),
-                ),
-                Expanded(
-                  child: _buildNavItem(
-                    icon: Icons.checkroom_outlined,
-                    label: 'Shop',
-                    index: 1,
-                  ),
-                ),
-                Expanded(
-                  child: _buildNavItem(
-                    icon: Icons.content_cut,
-                    label: 'Custom',
-                    index: 2,
-                  ),
-                ),
-                Expanded(
-                  child: _buildNavItem(
-                    icon: Icons.chat_bubble_outline,
-                    label: 'Chat',
-                    index: 3,
-                  ),
-                ),
-                Expanded(
-                  child: _buildNavItem(
-                    icon: Icons.receipt_long,
-                    label: 'Order',
-                    index: 4,
-                  ),
-                ),
-                Expanded(
-                  child: _buildNavItem(
-                    icon: Icons.person_outline,
-                    label: 'Profile',
-                    index: 5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+      // ─── BOTTOM NAV — cukup 1 baris ini ────────────────────────────────────
+      bottomNavigationBar: const BottomNavBar(currentIndex: 0),
     );
   }
 
@@ -189,7 +115,6 @@ class _HomeScreenState extends State<HomeScreen> {
   // WIDGET BUILDER METHODS
   // ==============================
 
-  // 1. Hero Section
   Widget _buildHeroSection() {
     return Container(
       height: 520,
@@ -298,7 +223,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Helper untuk Judul Section
   Widget _buildSectionTitle(String title, String subtitle) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -324,7 +248,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // 2. Kategori Quick Links
   Widget _buildQuickCategories() {
     List<Map<String, dynamic>> categories = [
       {'icon': Icons.diamond_outlined, 'name': 'Luxury'},
@@ -379,7 +302,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // 3. New Arrivals
   Widget _buildMinimalProductList() {
     List<Map<String, dynamic>> products = [
       {
@@ -469,7 +391,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // 4. Custom Order
   Widget _buildEditorialCustomOrder() {
     return Container(
       width: double.infinity,
@@ -532,7 +453,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // 5. Signature Grid
   Widget _buildSignatureGrid() {
     List<Map<String, dynamic>> gridProducts = [
       {
@@ -603,72 +523,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           );
         },
-      ),
-    );
-  }
-
-  // --- HELPER UNTUK BOTTOM NAVIGATION ---
-
-  Widget _buildNavItem({
-    required IconData icon,
-    required String label,
-    required int index,
-  }) {
-    bool isSelected = _selectedIndex == index;
-    return GestureDetector(
-      onTap: () {
-        if (_selectedIndex == index) return;
-
-        setState(() {
-          _selectedIndex = index;
-        });
-
-        // Routing Navigasi
-        if (index == 0) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => const HomeScreen()),
-          );
-        } else if (index == 1) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => const ShopScreen()),
-          );
-        } else if (index == 2) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => const RequestScreen()),
-          );
-        } else if (index == 4) {
-          // Index 4 sekarang untuk OrderScreen
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => const OrderScreen()),
-          );
-        }
-      },
-      child: Container(
-        color: Colors.transparent, // Memperbesar area tap
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 24, // Dikecilkan sedikit agar 6 menu muat dengan sempurna
-              color: isSelected ? _primary : _textMuted.withOpacity(0.5),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label.toUpperCase(),
-              style: GoogleFonts.inter(
-                fontSize: 9, // Font sedikit dikecilkan agar rapi
-                fontWeight: FontWeight.bold,
-                letterSpacing: 0.5,
-                color: isSelected ? _primary : _textMuted.withOpacity(0.5),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

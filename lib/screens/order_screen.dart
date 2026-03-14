@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-// Pastikan Anda mengimpor halaman lainnya jika diperlukan navigasi
 import 'review_screen.dart';
-import 'homepage_screen.dart';
-import 'shop_screen.dart';
-import 'request_screen.dart';
 import 'cart_screen.dart';
+import 'bottom_nav_bar.dart'; // ← hanya ini yang dipakai untuk nav
 
 class OrderScreen extends StatefulWidget {
   const OrderScreen({super.key});
@@ -20,27 +17,26 @@ class _OrderScreenState extends State<OrderScreen> {
   final Color _textDark = const Color(0xFF221F10);
   final Color _textMuted = const Color(0xFF64748B);
 
-  // Indeks tab konten Order (Atas)
-  int _selectedTabIndex = 4; // Default ke tab 'Nilai Produk'
+  int _selectedTabIndex = 4;
 
-  // Indeks Bottom Navigation Bar (Bawah) - 4 adalah indeks untuk 'Order'
-  int _bottomNavIndex = 4; 
+  // ↓ _bottomNavIndex dan _buildNavItem() DIHAPUS
 
-  // Daftar Tab
   final List<String> _tabs = [
     'Diproses',
     'Dikirim',
     'Belum Lunas',
     'Lunas',
     'Nilai Produk',
-    'Selesai'
+    'Selesai',
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _bgLight,
-      // ---- APP BAR (Sama seperti Shop Screen) ----
+      extendBody: true,
+
+      // ─── APP BAR ─────────────────────────────────────────────────────────────
       appBar: AppBar(
         backgroundColor: _bgLight.withOpacity(0.9),
         elevation: 0,
@@ -51,9 +47,7 @@ class _OrderScreenState extends State<OrderScreen> {
         ),
         leading: IconButton(
           icon: Icon(Icons.notifications_none, color: _textDark, size: 28),
-          onPressed: () {
-            // Navigasi ke halaman Notifikasi
-          },
+          onPressed: () {},
         ),
         title: RichText(
           text: TextSpan(
@@ -88,53 +82,22 @@ class _OrderScreenState extends State<OrderScreen> {
         ],
       ),
 
-      // ---- BODY ----
+      // ─── BODY ────────────────────────────────────────────────────────────────
       body: Column(
         children: [
-          // 1. Scrollable Tabs (Atas)
           _buildTabs(),
-
-          // 2. Main Content Area
-          Expanded(
-            child: _buildTabContent(),
-          ),
+          Expanded(child: _buildTabContent()),
         ],
       ),
 
-      // ---- BOTTOM NAVIGATION BAR (Simetris & Tengah) ----
-      extendBody: true,
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.95),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 20,
-              offset: const Offset(0, -5),
-            )
-          ],
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 12.0, bottom: 8.0),
-            child: Row(
-              // Menggunakan Expanded di dalam item agar membagi layar sama rata
-              children: [
-                Expanded(child: _buildNavItem(icon: Icons.home_outlined, label: 'Home', index: 0)),
-                Expanded(child: _buildNavItem(icon: Icons.checkroom_outlined, label: 'Shop', index: 1)),
-                Expanded(child: _buildNavItem(icon: Icons.content_cut, label: 'Custom', index: 2)),
-                Expanded(child: _buildNavItem(icon: Icons.chat_bubble_outline, label: 'Chat', index: 3)), // Menu Baru
-                Expanded(child: _buildNavItem(icon: Icons.receipt_long, label: 'Order', index: 4)), // Sedang Aktif
-                Expanded(child: _buildNavItem(icon: Icons.person_outline, label: 'Profile', index: 5)),
-              ],
-            ),
-          ),
-        ),
-      ),
+      // ─── BOTTOM NAV — cukup 1 baris ini ────────────────────────────────────
+      bottomNavigationBar: const BottomNavBar(currentIndex: 4),
     );
   }
 
-  // --- WIDGET BUILDER ---
+  // ==============================
+  // WIDGET BUILDER METHODS
+  // ==============================
 
   Widget _buildTabs() {
     return Container(
@@ -148,13 +111,12 @@ class _OrderScreenState extends State<OrderScreen> {
           children: List.generate(_tabs.length, (index) {
             bool isSelected = _selectedTabIndex == index;
             return GestureDetector(
-              onTap: () {
-                setState(() {
-                  _selectedTabIndex = index;
-                });
-              },
+              onTap: () => setState(() => _selectedTabIndex = index),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 16,
+                ),
                 decoration: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(
@@ -180,25 +142,25 @@ class _OrderScreenState extends State<OrderScreen> {
   }
 
   Widget _buildTabContent() {
-    if (_selectedTabIndex == 2) {
-      return _buildBelumLunasContent();
-    } else if (_selectedTabIndex == 4) {
-      return _buildNilaiProdukContent();
-    } else {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.inventory_2_outlined, size: 64, color: _textMuted.withOpacity(0.3)),
-            const SizedBox(height: 16),
-            Text(
-              'Belum ada pesanan di tab ini.',
-              style: GoogleFonts.inter(color: _textMuted),
-            ),
-          ],
-        ),
-      );
-    }
+    if (_selectedTabIndex == 2) return _buildBelumLunasContent();
+    if (_selectedTabIndex == 4) return _buildNilaiProdukContent();
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.inventory_2_outlined,
+            size: 64,
+            color: _textMuted.withOpacity(0.3),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'Belum ada pesanan di tab ini.',
+            style: GoogleFonts.inter(color: _textMuted),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildBelumLunasContent() {
@@ -221,7 +183,11 @@ class _OrderScreenState extends State<OrderScreen> {
               Expanded(
                 child: Text(
                   'Please complete your payment before the timer expires to avoid automatic cancellation.',
-                  style: GoogleFonts.inter(fontSize: 12, height: 1.5, color: _textDark),
+                  style: GoogleFonts.inter(
+                    fontSize: 12,
+                    height: 1.5,
+                    color: _textDark,
+                  ),
                 ),
               ),
             ],
@@ -255,8 +221,6 @@ class _OrderScreenState extends State<OrderScreen> {
     );
   }
 
-  // --- KARTU PESANAN (KOMPONEN) ---
-
   Widget _buildPaymentOrderCard({
     required String id,
     required String date,
@@ -281,20 +245,48 @@ class _OrderScreenState extends State<OrderScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('ORDER ID', style: GoogleFonts.inter(fontSize: 10, color: _textMuted, fontWeight: FontWeight.bold, letterSpacing: 1.0)),
-                  Text(id, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.bold)),
+                  Text(
+                    'ORDER ID',
+                    style: GoogleFonts.inter(
+                      fontSize: 10,
+                      color: _textMuted,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                  Text(
+                    id,
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ],
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text('Waiting for Payment', style: GoogleFonts.inter(fontSize: 10, color: _primary, fontWeight: FontWeight.bold, letterSpacing: 1.0)),
-                  Text(date, style: GoogleFonts.inter(fontSize: 12, color: _textMuted)),
+                  Text(
+                    'Waiting for Payment',
+                    style: GoogleFonts.inter(
+                      fontSize: 10,
+                      color: _primary,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                  Text(
+                    date,
+                    style: GoogleFonts.inter(fontSize: 12, color: _textMuted),
+                  ),
                 ],
               ),
             ],
           ),
-          const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: Divider()),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: Divider(),
+          ),
           Row(
             children: [
               Container(
@@ -302,7 +294,10 @@ class _OrderScreenState extends State<OrderScreen> {
                 width: 80,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
+                  image: DecorationImage(
+                    image: AssetImage(image),
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
               const SizedBox(width: 16),
@@ -310,11 +305,29 @@ class _OrderScreenState extends State<OrderScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: GoogleFonts.inter(fontWeight: FontWeight.bold, fontSize: 14), maxLines: 2, overflow: TextOverflow.ellipsis),
+                    Text(
+                      title,
+                      style: GoogleFonts.inter(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     const SizedBox(height: 4),
-                    Text(details, style: GoogleFonts.inter(color: _textMuted, fontSize: 12)),
+                    Text(
+                      details,
+                      style: GoogleFonts.inter(color: _textMuted, fontSize: 12),
+                    ),
                     const SizedBox(height: 8),
-                    Text(price, style: GoogleFonts.newsreader(color: _primary, fontWeight: FontWeight.w900, fontSize: 18)),
+                    Text(
+                      price,
+                      style: GoogleFonts.newsreader(
+                        color: _primary,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 18,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -324,11 +337,19 @@ class _OrderScreenState extends State<OrderScreen> {
           ElevatedButton.icon(
             onPressed: () {},
             icon: const Icon(Icons.payments, color: Colors.white),
-            label: Text('Pay Now', style: GoogleFonts.inter(color: Colors.white, fontWeight: FontWeight.bold)),
+            label: Text(
+              'Pay Now',
+              style: GoogleFonts.inter(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             style: ElevatedButton.styleFrom(
               backgroundColor: _primary,
               minimumSize: const Size(double.infinity, 48),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
           ),
         ],
@@ -360,14 +381,39 @@ class _OrderScreenState extends State<OrderScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('ORDER ID', style: GoogleFonts.inter(fontSize: 10, color: _textMuted, fontWeight: FontWeight.bold, letterSpacing: 1.0)),
-                  Text(id, style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.bold)),
+                  Text(
+                    'ORDER ID',
+                    style: GoogleFonts.inter(
+                      fontSize: 10,
+                      color: _textMuted,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                  Text(
+                    id,
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ],
               ),
-              Text('Order Received', style: GoogleFonts.inter(fontSize: 10, color: Colors.green, fontWeight: FontWeight.bold, letterSpacing: 1.0)),
+              Text(
+                'Order Received',
+                style: GoogleFonts.inter(
+                  fontSize: 10,
+                  color: Colors.green,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.0,
+                ),
+              ),
             ],
           ),
-          const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: Divider()),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: Divider(),
+          ),
           Row(
             children: [
               Container(
@@ -375,7 +421,10 @@ class _OrderScreenState extends State<OrderScreen> {
                 width: 80,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
+                  image: DecorationImage(
+                    image: AssetImage(image),
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
               const SizedBox(width: 16),
@@ -383,9 +432,20 @@ class _OrderScreenState extends State<OrderScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: GoogleFonts.inter(fontWeight: FontWeight.bold, fontSize: 14), maxLines: 2, overflow: TextOverflow.ellipsis),
+                    Text(
+                      title,
+                      style: GoogleFonts.inter(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     const SizedBox(height: 4),
-                    Text(details, style: GoogleFonts.inter(color: _textMuted, fontSize: 12)),
+                    Text(
+                      details,
+                      style: GoogleFonts.inter(color: _textMuted, fontSize: 12),
+                    ),
                   ],
                 ),
               ),
@@ -400,64 +460,22 @@ class _OrderScreenState extends State<OrderScreen> {
               );
             },
             icon: Icon(Icons.star_outline, color: _primary),
-            label: Text('Nilai Produk', style: GoogleFonts.inter(color: _primary, fontWeight: FontWeight.bold)),
+            label: Text(
+              'Nilai Produk',
+              style: GoogleFonts.inter(
+                color: _primary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             style: OutlinedButton.styleFrom(
               side: BorderSide(color: _primary, width: 2),
               minimumSize: const Size(double.infinity, 48),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  // --- HELPER UNTUK BOTTOM NAVIGATION ---
-  
-  Widget _buildNavItem({required IconData icon, required String label, required int index}) {
-    bool isSelected = _bottomNavIndex == index;
-    return GestureDetector(
-      onTap: () {
-        if (_bottomNavIndex == index) return;
-
-        setState(() {
-          _bottomNavIndex = index;
-        });
-
-        // Routing Navigasi
-        if (index == 0) {
-          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const HomeScreen()));
-        } else if (index == 1) {
-          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const ShopScreen()));
-        } else if (index == 2) {
-          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const RequestScreen()));
-        } 
-        // Index 3 adalah Chat (Bisa ditambahkan halamannya nanti)
-        // Index 4 adalah Order (Halaman ini)
-        // Index 5 adalah Profile
-      },
-      child: Container(
-        color: Colors.transparent, // Memperbesar area tap
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 24, // Dikecilkan sedikit agar 6 menu muat dengan sempurna
-              color: isSelected ? _primary : _textMuted.withOpacity(0.5),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label.toUpperCase(),
-              style: GoogleFonts.inter(
-                fontSize: 9, // Font sedikit dikecilkan agar rapi
-                fontWeight: FontWeight.bold,
-                letterSpacing: 0.5,
-                color: isSelected ? _primary : _textMuted.withOpacity(0.5),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
